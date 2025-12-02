@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market Ürünleri</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #f2f2f2;
+            font-family: Arial, sans-serif;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .container {
+            display: flex;
+            gap: 20px;
+        }
+
+        /* Ürün listesi */
+        .product-container {
+            width: 75%;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .product-card {
+            background: white;
+            width: 250px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            padding-bottom: 20px;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .product-name {
+            font-size: 18px;
+            margin: 10px 0;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .prices {
+            margin-bottom: 10px;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: #888;
+            font-size: 14px;
+        }
+
+        .discount-price {
+            color: #d00;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .add-to-cart {
+            background: #ff8c00;
+            border: none;
+            padding: 10px 20px;
+            color: white;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* SEPET KISMI */
+        .cart {
+            width: 25%;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            height: fit-content;
+        }
+
+        .cart h2 {
+            text-align: center;
+        }
+
+        .cart-items {
+            margin-top: 15px;
+        }
+
+        .cart-item {
+            border-bottom: 1px solid #ccc;
+            padding: 8px 0;
+        }
+
+        .total {
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Market Ürünleri</h1>
+
+<div class="container">
+
+    <!-- ÜRÜNLER -->
+    <div class="product-container">
+
+        <!-- 1. Laviva -->
+        <div class="product-card">
+            <img src="images/urun1.jpg" alt="Laviva">
+            <div class="product-name">Laviva</div>
+            <div class="prices">
+                <div class="old-price">₺79.99</div>
+                <div class="discount-price">₺59.99</div>
+            </div>
+            <button class="add-to-cart" onclick="addToCart('Laviva', 59.99)">Sepete Ekle</button>
+        </div>
+
+        <!-- 2. Maximus -->
+        <div class="product-card">
+            <img src="images/urun2.jpg" alt="Maximus">
+            <div class="product-name">Maximus</div>
+            <div class="prices">
+                <div class="old-price">₺129.99</div>
+                <div class="discount-price">₺99.99</div>
+            </div>
+            <button class="add-to-cart" onclick="addToCart('Maximus', 99.99)">Sepete Ekle</button>
+        </div>
+
+        <!-- 3. Metro -->
+        <div class="product-card">
+            <img src="images/urun3.jpg" alt="Metro">
+            <div class="product-name">Metro</div>
+            <div class="prices">
+                <div class="old-price">₺45.99</div>
+                <div class="discount-price">₺29.99</div>
+            </div>
+            <button class="add-to-cart" onclick="addToCart('Metro', 29.99)">Sepete Ekle</button>
+        </div>
+
+        <!-- 4. Dido -->
+        <div class="product-card">
+            <img src="images/urun4.jpg" alt="Dido">
+            <div class="product-name">Dido</div>
+            <div class="prices">
+                <div class="old-price">₺220.00</div>
+                <div class="discount-price">₺179.90</div>
+            </div>
+            <button class="add-to-cart" onclick="addToCart('Dido', 179.90)">Sepete Ekle</button>
+        </div>
+
+        <!-- 5. Ayran -->
+        <div class="product-card">
+            <img src="images/urun5.jpg" alt="Ayran">
+            <div class="product-name">Ayran</div>
+            <div class="prices">
+                <div class="old-price">₺38.00</div>
+                <div class="discount-price">₺24.90</div>
+            </div>
+            <button class="add-to-cart" onclick="addToCart('Ayran', 24.90)">Sepete Ekle</button>
+        </div>
+
+        <!-- 6. Canga -->
+        <div class="product-card">
+            <img src="images/urun6.jpg" alt="Canga">
+            <div class="product-name">Canga</div>
+            <div class="prices">
+                <div class="old-price">₺310.00</div>
+                <div class="discount-price">₺249.00</div>
+            </div>
+            <button class="add-to-cart" onclick="addToCart('Canga', 249.00)">Sepete Ekle</button>
+        </div>
+
+    </div>
+
+    <!-- SEPET -->
+    <div class="cart">
+        <h2>Sepet</h2>
+        <div class="cart-items" id="cart-items"></div>
+        <div class="total" id="total">Toplam: ₺0.00</div>
+    </div>
+
+</div>
+
+<!-- JAVASCRIPT: SEPET SİSTEMİ -->
+<script>
+    let total = 0;
+
+    function addToCart(name, price) {
+        const cart = document.getElementById("cart-items");
+
+        const item = document.createElement("div");
+        item.classList.add("cart-item");
+        item.innerHTML = `${name} - ₺${price.toFixed(2)}`;
+
+        cart.appendChild(item);
+
+        total += price;
+        document.getElementById("total").innerText = "Toplam: ₺" + total.toFixed(2);
+    }
+</script>
+
+</body>
+</html>
